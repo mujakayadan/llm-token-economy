@@ -1,0 +1,60 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+    node distance=0.65cm and 0.8cm,
+    layer/.style={draw=black!40, rounded corners=4pt, inner xsep=10pt, inner ysep=16pt, fill=#1},
+    box/.style={draw=black!75, rounded corners=3pt, fill=white, minimum width=3.1cm, minimum height=0.85cm, align=center, font=\small},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, draw=black!70},
+    darr/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick, draw=blue!65!black}
+]
+
+% Layer 4: Autonomous Agency & Commerce
+\node[box] (users) {Human Users\\{\scriptsize Goods \& Prompts}};
+\node[box, right=of users] (vagents) {Virtual AI Agents\\{\scriptsize Reasoning \& Tools}};
+\node[box, right=of vagents] (probots) {Physical Robots\\{\scriptsize AMRs, Drones, Arms}};
+
+% Layer 3: Unified Blockchain Settlement
+\node[box, below=1.45cm of users] (ledger) {Unified Ledger ($\tau$)\\{\scriptsize Single Currency}};
+\node[box, below=1.45cm of vagents] (channels) {State Channels\\{\scriptsize Sub-Second Streaming}};
+\node[box, below=1.45cm of probots] (policy) {Monetary Controller\\{\scriptsize $P_t$ Elasticity \& Burn}};
+
+% Layer 2: Verification & Metering
+\node[box, below=1.45cm of ledger] (oracle) {FLOP-to-Token Oracle\\{\scriptsize $1\,\tau = 1\text{k}$ Std. Tokens}};
+\node[box, below=1.45cm of channels] (poui) {PoUI / Cost-Aware PoQ\\{\scriptsize Spot-Check \& Slashing}};
+\node[box, below=1.45cm of policy] (energy) {Energy \& Telemetry\\{\scriptsize kWh + Actuation Meter}};
+
+% Layer 1: Physical & Virtual Compute
+\node[box, below=1.45cm of oracle] (dcgpu) {Datacenter GPUs\\{\scriptsize H100 / A100 Clusters}};
+\node[box, below=1.45cm of poui] (edgegpu) {Consumer \& Edge GPUs\\{\scriptsize RTX 4090 / Onboard VLA}};
+\node[box, below=1.45cm of energy] (grid) {Power \& Hardware\\{\scriptsize Watt-Hours \& Actuators}};
+
+\begin{scope}[on background layer]
+    \node[layer=blue!6, fit=(users)(vagents)(probots), label={[anchor=north west, yshift=-2pt, xshift=4pt, font=\scriptsize\bfseries]north west:Layer 4: Autonomous Agency \& Universal Commerce}] (L4) {};
+    \node[layer=teal!7, fit=(ledger)(channels)(policy), label={[anchor=north west, yshift=-2pt, xshift=4pt, font=\scriptsize\bfseries]north west:Layer 3: Unified Blockchain Settlement ($\tau$)}] (L3) {};
+    \node[layer=orange!8, fit=(oracle)(poui)(energy), label={[anchor=north west, yshift=-2pt, xshift=4pt, font=\scriptsize\bfseries]north west:Layer 2: Verification \& Compute Metering}] (L2) {};
+    \node[layer=gray!10, fit=(dcgpu)(edgegpu)(grid), label={[anchor=north west, yshift=-2pt, xshift=4pt, font=\scriptsize\bfseries]north west:Layer 1: Physical Compute \& Energy Substrates}] (L1) {};
+\end{scope}
+
+% Arrows
+\draw[darr] (users) -- (ledger);
+\draw[darr] (vagents) -- (channels);
+\draw[darr] (probots) -- (channels);
+\draw[arr] (probots) -- (policy);
+
+\draw[arr] (ledger) -- (channels);
+\draw[arr] (channels) -- (policy);
+
+\draw[arr] (oracle) -- (ledger);
+\draw[arr] (poui) -- (channels);
+\draw[arr] (energy) -- (policy);
+
+\draw[arr] (dcgpu) -- (oracle);
+\draw[arr] (edgegpu) -- (poui);
+\draw[arr] (grid) -- (energy);
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Token-Denominated Economies: Linking LLM Inference Tokens to a Unified Blockchain Currency for GPU Compute and Autonomous Robotics}
+\author{Muja Kayadan}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+As artificial intelligence transitions from isolated chat interfaces to autonomous virtual agents and embodied physical robots, economic coordination remains fragmented across fiat API billing, speculative crypto tokens, and siloed cloud credits. We propose \textbf{TOKU} ($\tau$), a unified blockchain settlement protocol and single-currency monetary architecture in which the unit of account is anchored directly to verified Large Language Model (LLM) inference tokens. In this model, one currency unit ($1\;\tau$) corresponds to $1{,}000$ standardized 70B-class FP8 inference tokens at target network utilization ($u^* = 0.75$). GPU providers mint $\tau$ by delivering cryptographically and probabilistically verified compute via Proof-of-Useful-Inference (PoUI), while human users, virtual agents, and physical robots spend the exact same currency to purchase everyday goods, rent datacenter or edge GPUs, and settle sub-second Vision-Language-Action (VLA) inference and electrical energy leases over bidirectional state channels. We implement a discrete-epoch multi-agent simulator to evaluate monetary stability, transaction amortization, and adversarial resilience. Across $800$-epoch baseline and $45\%$ GPU supply-shock runs, the protocol preserves exact supply conservation while smoothly adapting compute prices ($P_t \in [0.4, 4.0]$). Under a $2.6\times$ autonomous robot and agent fleet surge, state-channel streaming reduces on-chain Layer-1 settlements by $90.70\%$ ($42{,}862$ vs.\ $460{,}649$ transactions). Finally, an adversarial sweep with $25\%$ dishonest GPU nodes demonstrates that a $5\%$ PoUI spot-check rate detects all $35$ fraud events and slashes $100\%$ of malicious stake ($2{,}500\;\tau$).
+\end{abstract}
+
+\section{Introduction}
+Modern digital and physical economies are converging on a shared bottleneck: machine intelligence. Every autonomous software workflow, robotic control loop, and human-facing AI service consumes floating-point operations (FLOPs) on graphics processing units (GPUs) and electrical energy (watt-hours). Yet the payment rails governing these resources are artificially partitioned. Humans pay for goods in fiat currencies, developers pay hyperscalers in centralized API credits for LLM tokens, decentralized GPU networks issue bespoke protocol tokens with decoupled valuations, and autonomous robots lack native, programmable settlement primitives to pay for their own inference and charging.
+
+This paper articulates and formalizes a unified alternative: \textbf{linking LLM inference tokens directly to a single blockchain currency ($\tau$)} that serves simultaneously as the medium of exchange for human commerce, the settlement unit for powering GPUs, and the operational fuel for virtual and physical robots. Rather than backing a currency with arbitrary cryptographic hashing~\cite{chong2025proof} or unanchored governance promises, $\tau$ treats standardized AI inference as its foundational monetary commodity. Because LLM token generation is measurable in FLOPs, bounded by hardware thermodynamics, and universally demanded by both human and machine actors, anchoring a single ledger to verified inference creates a closed-loop machine economy~\cite{hartwich2023machine}.
+
+\paragraph{Contributions.}
+We make three concrete contributions:
+\begin{enumerate}
+    \item \textbf{Unified Four-Layer Architecture:} We specify a layered protocol connecting physical GPU/energy substrates, Proof-of-Useful-Inference (PoUI) metering, a single-currency blockchain ledger with bidirectional state channels, and autonomous virtual and physical robotics.
+    \item \textbf{Compute-Anchored Monetary Controller:} We formulate an EIP-1559-inspired dynamic pricing and burn-mint controller that links token supply to verified GPU capacity while burning a fraction ($\beta = 0.35$) of inference and actuation fees.
+    \item \textbf{Open-Source Simulator and Empirical Evaluation:} We release a reproducible Python simulator (\texttt{llm-token-economy}) and evaluate supply conservation, GPU supply shocks, robot fleet surges, and adversarial GPU slashing.
+\end{enumerate}
+
+\section{Related Work and Background}
+Our architecture builds on four converging bodies of literature in decentralized AI (DeAI), decentralized physical infrastructure networks (DePIN), and autonomous machine economies.
+
+\paragraph{Decentralized AI and Compute Marketplaces.}
+Recent systematizations of blockchain-based DeAI highlight the tension between centralized AI efficiency and trustless verifiability~\cite{lui2026blockchain}. Permissionless inference networks such as POKT Network demonstrate that decentralized RPC relays can meter AI inference requests at scale~\cite{olshansky2024decentralized}. On the verification side, Proof of Useful Intelligence (PoUI) replaces wasteful Proof-of-Work hashing with productive AI computation~\cite{chong2025proof}, while Cost-Aware Proof of Quality (PoQ) incorporates heterogeneous node costs into consensus rewards~\cite{tian2025design}. Our work extends these mechanisms by elevating the verified LLM token itself to a universal monetary unit across non-AI commerce and robotics.
+
+\paragraph{DePIN and Energy-Compute Coupling.}
+Decentralized Physical Infrastructure Networks coordinate distributed hardware via token incentives~\cite{ullah2026depin}. Unlike single-purpose DePIN tokens that suffer from fragmented liquidity and speculative volatility, $\tau$ unifies GPU colocation, edge inference, and energy settlement under one denomination.
+
+\paragraph{Agent-to-Agent Payments and Robotics.}
+In software ecosystems, autonomous AI agents increasingly require identity, delegation, and programmable micropayments~\cite{xia2026toward,touloupou2026decentralized}. Recent work on Agent-to-Agent (A2A) protocols integrates blockchain identities with HTTP \texttt{x402} micropayments~\cite{vaziry2026enhancing}, while broader surveys of blockchain A2A payments identify latency and on-chain fee overhead as primary barriers~\cite{zhang2026blockchain}. In physical robotics, blockchain ledgers have been proposed for decentralized multi-robot coordination~\cite{alsamhi2020blockchain} and Pareto-efficient machine economies~\cite{hartwich2023machine}. We bridge virtual A2A commerce and embodied robotics using off-chain state channels that amortize per-step Vision-Language-Action (VLA) inference and energy payments.
+
+\section{System Architecture and Protocol Design}
+Figure~\ref{fig:arch} illustrates the four-layer TOKU architecture, spanning physical compute substrates at Layer~1 up to human, virtual-agent, and physical-robot commerce at Layer~4.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig1_architecture}
+    \caption{Four-layer TOKU architecture linking physical GPU and energy substrates (Layer~1), PoUI verification and FLOP-to-token metering (Layer~2), unified blockchain settlement with state channels (Layer~3), and human, virtual-agent, and physical-robot commerce (Layer~4).}
+    \label{fig:arch}
+\end{figure}
+
+\subsection{FLOP-to-Token Equivalence}
+To serve as a stable unit of account across heterogeneous GPUs (e.g., datacenter H100/A100 clusters and consumer RTX~4090 or edge accelerators), the protocol defines a reference inference unit:
+\begin{equation}
+    1\;\tau \equiv 1{,}000\text{ standardized 70B-class FP8 LLM tokens at } u^* = 0.75.
+\end{equation}
+Each registered GPU node $i$ declares its hardware tier (FP8 TFLOPS and thermal design power) and receives an epoch token capacity $C_i = r_i \cdot g_i \cdot \Delta t$, where $r_i$ is the calibrated tokens-per-second throughput per GPU, $g_i$ is the active GPU count, and $\Delta t = 60\text{ s}$ is the epoch duration.
+
+\subsection{Compute-Backed Monetary Controller}
+At each epoch $t$, total token demand $D_t$ aggregates human prompt and commerce demand, virtual-agent reasoning loops, and physical-robot VLA inference steps. Given active network capacity $C_t = \sum_{i \in \mathcal{A}_t} C_i$, network utilization is $u_t = \min(2.0, D_t / C_t)$. An EIP-1559-style controller updates the dynamic compute price multiplier $P_t$:
+\begin{equation}
+    P_{t+1} = \mathrm{clip}\!\left(P_t \cdot \exp\big(\eta (u_t - u^*)\big),\; P_{\min},\; P_{\max}\right),
+\end{equation}
+with elasticity $\eta = 0.25$, target utilization $u^* = 0.75$, and bounds $[P_{\min}, P_{\max}] = [0.4, 4.0]$. The $\tau$ cost for $k$ inference tokens is $\mathrm{cost}_t(k) = (k / 1000) \cdot P_t$. A fraction $\beta = 0.35$ of all compute fees is permanently burned, while $(1 - \beta)$ compensates GPU providers. Simultaneously, verified capacity mints new supply scaled by utilization:
+\begin{equation}
+    M_{i,t} = 0.30 \cdot \frac{C_i}{1000} \cdot \mathrm{clip}\!\left(\frac{u_t}{u^*},\; 0.25,\; 1.0\right).
+\end{equation}
+
+\subsection{Proof-of-Useful-Inference (PoUI) and Slashing}
+To prevent GPU providers from returning truncated, stale, or quantized-down outputs, providers must lock collateral stake ($500\;\tau$ per node in our baseline). In each epoch, an inference batch is spot-checked with probability $p_{\mathrm{check}}$. Honest nodes pass verification and earn $M_{i,t}$; dishonest nodes caught during spot-checking suffer an immediate $75\;\tau$ stake slash (burned from total supply) and are deactivated once their stake reaches zero.
+
+\subsection{Virtual Agents and Physical Robots via State Channels}
+Virtual agents (paying per reasoning task) and physical robots—autonomous mobile robots (AMRs), drones, and manipulators—cannot afford Layer-1 block confirmation latency or gas fees on every control tick. Each autonomous actor locks a deposit ($600\;\tau$ for virtual agents, $750\;\tau$ for physical robots) into a bidirectional payment channel with a GPU provider. Off-chain micropayments stream per reasoning task or per VLA actuation step, settling net balances and protocol burns on Layer~1 only when a channel closes or rolls over. Physical robots additionally burn $\tau$ proportional to their electrical energy draw ($\text{kWh} \times 0.14\;\tau/\text{kWh}$) to settle charging and actuation costs in the same currency.
+
+\section{Simulation Methodology and Evaluation}
+We implement the complete protocol in Python (\texttt{llm-token-economy}) and verify exact ledger conservation ($\sum \text{balances} + \text{stakes} + \text{channel deposits} = \text{total supply}$) at every epoch. Our default population comprises $20$ heterogeneous GPU nodes (cycling across H100~SXM, A100~80G, L40S, and RTX~4090 tiers), $10$ human users, $15$ virtual AI agents, and $12$ physical robots.
+
+\begin{table}[t]
+    \centering
+    \caption{Summary of simulation outcomes across all four evaluation scenarios (seed $= 42$).}
+    \label{tab:results}
+    \begin{tabular}{lrrrr}
+        \toprule
+        \textbf{Scenario} & \textbf{Epochs} & \textbf{Final Supply ($\tau$)} & \textbf{L1 Txs} & \textbf{Key Metric} \\
+        \midrule
+        Baseline (State Channels) & 800 & 93,241.51 & 68,639 & 272,800 off-chain txs \\
+        GPU Supply Shock ($-45\%$) & 800 & 72,644.05 & 58,022 & Peak $u_t = 1.0916$, $P_t = 4.0$ \\
+        Fleet Surge (L1-Only) & 600 & --- & 460,649 & Baseline L1 load \\
+        Fleet Surge (Channels) & 600 & --- & 42,862 & \textbf{90.70\%} L1 reduction \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{Monetary Equilibrium Under GPU Supply Shock.}
+Figure~\ref{fig:shock} compares the $800$-epoch baseline against a severe $45\%$ GPU capacity drop during $t \in [250, 550)$. In the baseline, mean utilization holds at $0.5585$ and the price multiplier stabilizes at its lower bound ($0.4057$). When $45\%$ of GPU capacity goes offline at $t = 250$, utilization spikes to $1.0916$, driving the price multiplier smoothly to $4.0$ to ration scarce compute and incentivize recovery; once capacity returns at $t = 550$, prices decay back to equilibrium.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig2_monetary_equilibrium}
+    \caption{Dynamic compute price multiplier $P_t$ (top) and GPU utilization $u_t$ (bottom) across $800$ epochs under baseline operation versus a $45\%$ GPU supply shock during $t \in [250, 550)$.}
+    \label{fig:shock}
+\end{figure}
+
+\paragraph{State-Channel Amortization for Robot Fleets.}
+Figure~\ref{fig:channels} evaluates a $2.6\times$ surge in virtual-agent and physical-robot demand at $t = 250$ over $600$ epochs. Without payment channels, per-task and per-step settlements generate $460{,}649$ Layer-1 transactions. With bidirectional state channels, $181{,}434$ micropayments stream off-chain while Layer-1 records only $42{,}862$ transactions—a $90.70\%$ reduction in on-chain load.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig3_robot_channel_latency}
+    \caption{Cumulative Layer-1 vs.\ off-chain transactions during a $2.6\times$ virtual-agent and physical-robot fleet surge at $t = 250$. State channels reduce on-chain Layer-1 load by $90.70\%$.}
+    \label{fig:channels}
+\end{figure}
+
+\paragraph{Adversarial PoUI Spot-Checking.}
+We evaluate $25\%$ dishonest GPU nodes ($5$ of $20$ nodes, each staking $500\;\tau$) over $400$ epochs across spot-check probabilities $p_{\mathrm{check}} \in \{0.02, 0.05, 0.10, 0.15, 0.25\}$. As shown in Figure~\ref{fig:slash}, even a $2\%$ spot-check rate detects $29$ fraud events and slashes $2{,}125\;\tau$, while $p_{\mathrm{check}} \ge 0.05$ detects all $35$ fraud events and slashes $100\%$ of malicious stake ($2{,}500\;\tau$).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig4_adversarial_slashing}
+    \caption{Detected fraud events and total slashed stake ($\tau$) across PoUI spot-check probabilities $p_{\mathrm{check}}$ with $25\%$ dishonest GPU nodes.}
+    \label{fig:slash}
+\end{figure}
+
+\section{Discussion, Threat Model, and Limitations}
+\paragraph{Hardware Heterogeneity and Model Drift.}
+Anchoring $\tau$ to a standardized 70B-class FP8 token requires periodic recalibration as quantization, speculative decoding, and new GPU architectures alter FLOPs-per-token efficiency. Governance oracles must update hardware tier weights without destabilizing existing channel deposits.
+
+\paragraph{Physical Safety and Finality.}
+While state channels eliminate Layer-1 latency for routine VLA control ticks, physical robots operating in safety-critical environments cannot halt mid-maneuver if a channel exhausts its deposit. Production deployments require local credit buffers and deterministic fallback policies.
+
+\paragraph{Energy-to-Compute Arbitrage.}
+Because $\tau$ prices both inference and electrical energy, regional electricity price disparities will naturally attract GPU capacity toward low-cost renewable or stranded energy grids, reinforcing physical decentralization.
+
+\section{Conclusion}
+Linking LLM inference tokens to a single blockchain currency ($\tau$) provides a coherent economic substrate for human commerce, decentralized GPU provisioning, and autonomous virtual and physical robotics. Our protocol specification and discrete-epoch simulation demonstrate that compute-pegged dynamic pricing absorbs severe GPU supply shocks, bidirectional state channels cut on-chain settlement load by $90.70\%$ during robot fleet surges, and lightweight $5\%$ PoUI spot-checking eliminates dishonest compute providers. Future work will extend the prototype from discrete-epoch simulation to live EVM-compatible state-channel contracts and hardware-attested TEE inference benchmarks.
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

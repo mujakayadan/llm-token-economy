@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "final_supply_tau": 93241.51,
+    "total_l1_txs": 68639,
+    "total_channel_txs": 272800,
+    "mean_price_multiplier": 0.4057,
+    "mean_utilization": 0.5585,
+    "invariant_preserved": true
+  },
+  "gpu_supply_shock": {
+    "peak_price_multiplier": 4.0,
+    "peak_utilization": 1.0916,
+    "final_supply_tau": 72644.05,
+    "invariant_preserved": true
+  },
+  "robot_fleet_surge": {
+    "channel_mode_l1_txs": 42862,
+    "channel_mode_offchain_txs": 181434,
+    "l1_only_txs": 460649,
+    "l1_reduction_pct": 90.7
+  },
+  "adversarial_sweep": [
+    {
+      "spot_check_prob": 0.02,
+      "fraud_detected": 29,
+      "slashed_tau": 2125.0
+    },
+    {
+      "spot_check_prob": 0.05,
+      "fraud_detected": 35,
+      "slashed_tau": 2500.0
+    },
+    {
+      "spot_check_prob": 0.1,
+      "fraud_detected": 35,
+      "slashed_tau": 2500.0
+    },
+    {
+      "spot_check_prob": 0.15,
+      "fraud_detected": 35,
+      "slashed_tau": 2500.0
+    },
+    {
+      "spot_check_prob": 0.25,
+      "fraud_detected": 35,
+      "slashed_tau": 2500.0
+    }
+  ]
+}

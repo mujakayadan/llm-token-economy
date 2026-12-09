@@ -1,0 +1,22 @@
+{
+  "title": "Token-Denominated Economies: Linking LLM Inference Tokens to a Unified Blockchain Currency for GPU Compute and Autonomous Robotics",
+  "description": "A unified blockchain settlement protocol and discrete-epoch economic simulator linking LLM inference tokens to a single currency for human commerce, decentralized GPU compute, virtual AI agents, and physical robotics.",
+  "creators": [
+    {
+      "name": "Kayadan, Muja"
+    }
+  ],
+  "upload_type": "publication",
+  "publication_type": "article",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "blockchain",
+    "LLM inference",
+    "decentralized AI",
+    "GPU compute",
+    "autonomous robotics",
+    "state channels",
+    "proof of useful intelligence"
+  ]
+}
